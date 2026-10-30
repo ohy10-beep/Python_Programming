@@ -8,8 +8,8 @@ print(a + b)
 print(a - b)
 print(a * b)
 print(a / b)    # float형
-print(a % b)    #나머지
-print( a // b)  #몫
+print(a % b)    # 나머지
+print( a // b)  # 몫
 print(a ** b)
 
 # 복합 대입 연산자
