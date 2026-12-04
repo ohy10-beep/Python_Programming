@@ -59,7 +59,7 @@ def get_cat_image():
             return
         
         data = response.json()         # 역직렬화 #type(data) = dict
-        # print(data[0]['url'])
+        print(data[0]['url'])
         webbrowser.open(data[0]['url'])
 
     except requests.exceptions.Timeout as e:
@@ -93,10 +93,10 @@ def get_univ_list(country="Korea, Republic of"):
         print(data)
 
         # 대학 수: 개
-        print(f"대학 수: {len(data)}")
+        print(len(data))
         # 앞의 5개 대학 -> 대학명 (홈페이지) 
-        for univ in data[:5]:
-            print(f"{univ["name"]} ({univ["web_pages"][0]})")
+        for i in range(5):
+            print(f"{data[i]['name']} ({data[i]['web_pages']})")
 
     except requests.exceptions.Timeout as e:
         print(f"서버 응답시간 초과: {e}")
@@ -132,12 +132,11 @@ def get_weather(lat, lon):
         data = response.json()
         print(data)
         # 측정 일시
-        print(f"측정 일시: {data['current']['time']}")
+        print(f"{data['current']['time']} {data['current_units']['time']}")
         # 기온
-        print(f"기온: {data['current']['temperature_2m']}°C")
+        print(f"{data['current']['temperature_2m']} {data['current_units']['temperature_2m']}")
         # 풍속
-        print(f"풍속: {data['current']['wind_speed_10m']}km/h")
-
+        print(f"{data['current']['wind_speed_10m']} {data['current_units']['wind_speed_10m']}")
     except requests.exceptions.Timeout as e:
         print(f"서버 응답시간 초과: {e}")
     except requests.exceptions.RequestException as e:
@@ -146,3 +145,13 @@ def get_weather(lat, lon):
         print(f"오류 발생: {e}")
 
 get_weather(lat=37.3416467, lon=126.8310305)
+
+
+# print(f"대학 수: {len(data)}")
+#         for univ in data[:5]:
+            # print(f"{univ["name"]} ({univ["web_pages"][0]})")
+
+# print(f"측정 일시: {data['current']['time']}")
+# print(f"기온: {data['current']['temperature_2m']}°C")
+#  print(f"기온: {data['current']['temperature_2m']}°C")
+#  print(f"풍속: {data['current']['wind_speed_10m']}km/h")
