@@ -138,7 +138,7 @@ d2 = {"sci": 95, "prog": 100}
 # print(d + d2)
 
 # 딕셔너리 반복하기
-# print(d*2)
+# print(d2*2)
 
 # 멤버십 연산자
 print("kor" in d)

@@ -27,6 +27,7 @@ a, *b, c = d
 print(a, b, c)
 
 d2 = {"eng": 90, "sci": 95}
+print(**d)
 print({**d, **d2})
 
 subjects = list(d)
